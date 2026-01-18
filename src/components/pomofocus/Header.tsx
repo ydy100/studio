@@ -15,17 +15,17 @@ export default function Header({ onOpenSettings, onOpenLog, onOpenBlocker }: Hea
       <div className="flex items-center gap-3">
         <BrainCircuit className="h-8 w-8 text-primary" />
         <h1 className="text-2xl font-bold font-headline text-foreground">
-          PomoFocus
+          포모포커스
         </h1>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" onClick={onOpenBlocker} aria-label="Open Distraction Blocker">
+        <Button variant="ghost" size="icon" onClick={onOpenBlocker} aria-label="방해 요소 차단기 열기">
           <ShieldOff className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onOpenLog} aria-label="Open Session Log">
+        <Button variant="ghost" size="icon" onClick={onOpenLog} aria-label="세션 기록 열기">
           <History className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onOpenSettings} aria-label="Open Settings">
+        <Button variant="ghost" size="icon" onClick={onOpenSettings} aria-label="설정 열기">
           <Settings className="h-5 w-5" />
         </Button>
       </div>

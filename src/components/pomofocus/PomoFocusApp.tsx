@@ -56,7 +56,7 @@ export default function PomoFocusApp() {
         id: `sess_${Date.now()}`,
         date: new Date(),
         duration: settings.workMinutes,
-        taskText: activeTask ? activeTask.text : 'Unspecified Task',
+        taskText: activeTask ? activeTask.text : '미지정 작업',
       };
       setSessions(prev => [newSession, ...prev]);
 
@@ -65,14 +65,14 @@ export default function PomoFocusApp() {
 
       if (newPomodoros % settings.longBreakInterval === 0) {
         setTimerMode('longBreak');
-        toast({ title: "Long Break Time!", description: "Great work! Time for a long break." });
+        toast({ title: "긴 휴식 시간!", description: "훌륭해요! 긴 휴식 시간입니다." });
       } else {
         setTimerMode('shortBreak');
-        toast({ title: "Short Break!", description: "Time for a quick rest." });
+        toast({ title: "짧은 휴식!", description: "잠시 휴식을 취할 시간입니다." });
       }
     } else {
       setTimerMode('work');
-      toast({ title: "Back to Work!", description: "Let's get focused." });
+      toast({ title: "다시 집중할 시간!", description: "집중해 봅시다." });
     }
     setTimerKey(prev => prev + 1); // Reset timer component
   }, [timerMode, settings, pomodorosThisCycle, activeTaskId, tasks, toast]);
@@ -91,10 +91,10 @@ export default function PomoFocusApp() {
     setTimerMode('work');
     setPomodorosThisCycle(0);
     resetTimer();
-    toast({ title: 'Settings Updated', description: 'Your new timer settings have been saved.' });
+    toast({ title: '설정 업데이트됨', description: '새로운 타이머 설정이 저장되었습니다.' });
   };
   
-  const activeTaskText = tasks.find(t => t.id === activeTaskId)?.text || "Select a task to focus on";
+  const activeTaskText = tasks.find(t => t.id === activeTaskId)?.text || "집중할 작업을 선택하세요";
 
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col items-center">
@@ -116,20 +116,20 @@ export default function PomoFocusApp() {
           />
 
           <p className="mt-4 text-lg font-semibold text-muted-foreground transition-colors duration-300">
-            {timerMode === 'work' ? 'Focusing on:' : 'On a break'}
+            {timerMode === 'work' ? '집중하는 중:' : '휴식 중'}
           </p>
           <p className="text-xl font-bold font-headline text-foreground truncate" title={activeTaskText}>
-            {timerMode === 'work' ? activeTaskText : 'Relax and recharge'}
+            {timerMode === 'work' ? activeTaskText : '휴식을 취하며 재충전하세요'}
           </p>
 
           <div className="mt-8 flex justify-center gap-4">
             <Button onClick={resetTimer} variant="outline" size="lg" className="w-32">
               <RotateCcw className="mr-2 h-4 w-4"/>
-              Reset
+              초기화
             </Button>
             <Button onClick={skipToNext} variant="secondary" size="lg" className="w-32">
               <SkipForward className="mr-2 h-4 w-4"/>
-              Skip
+              건너뛰기
             </Button>
           </div>
         </CardContent>

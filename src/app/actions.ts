@@ -25,7 +25,7 @@ export async function blockDistractionsAction(formData: FormData) {
 
   if (!validation.success) {
     console.error('Validation failed:', validation.error.errors);
-    return { success: false, message: 'Invalid input. Please check your entries.' };
+    return { success: false, message: '잘못된 입력입니다. 항목을 확인해주세요.' };
   }
 
   try {
@@ -35,6 +35,6 @@ export async function blockDistractionsAction(formData: FormData) {
     return { success: result.success, message: result.message };
   } catch (error) {
     console.error('Error in blockDistraction flow:', error);
-    return { success: false, message: 'An error occurred while trying to block distractions.' };
+    return { success: false, message: '방해 요소를 차단하는 동안 오류가 발생했습니다.' };
   }
 }

@@ -31,14 +31,14 @@ export default function DistractionBlockerSheet({ isOpen, onClose, durationMinut
       const result = await blockDistractionsAction(formData);
       if (result.success) {
         toast({
-          title: 'Success!',
+          title: '성공!',
           description: result.message,
         });
         onClose();
       } else {
         toast({
           variant: 'destructive',
-          title: 'Error',
+          title: '오류',
           description: result.message,
         });
       }
@@ -50,38 +50,37 @@ export default function DistractionBlockerSheet({ isOpen, onClose, durationMinut
       <SheetContent className="sm:max-w-lg w-[90vw]">
         <form action={handleSubmit}>
           <SheetHeader>
-            <SheetTitle>Distraction Blocker</SheetTitle>
+            <SheetTitle>방해 요소 차단기</SheetTitle>
             <SheetDescription>
-              Block distracting websites and apps during your focus session.
-              This will be active for your next work session of {durationMinutes} minutes.
+              집중 세션 동안 방해되는 웹사이트와 앱을 차단하세요. 다음 {durationMinutes}분 작업 세션 동안 활성화됩니다.
             </SheetDescription>
           </SheetHeader>
           <div className="grid gap-4 py-4">
             <input type="hidden" name="durationMinutes" value={durationMinutes} />
             <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="distractingWebsites">Websites to Block</Label>
+              <Label htmlFor="distractingWebsites">차단할 웹사이트</Label>
               <Textarea
                 id="distractingWebsites"
                 name="distractingWebsites"
-                placeholder="e.g., youtube.com, twitter.com, reddit.com"
+                placeholder="예: youtube.com, twitter.com, reddit.com"
                 className="min-h-[100px]"
                 disabled={isPending}
               />
               <p className="text-sm text-muted-foreground">
-                Enter websites separated by commas.
+                웹사이트를 쉼표로 구분하여 입력하세요.
               </p>
             </div>
             <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="distractingApps">Applications to Block</Label>
+              <Label htmlFor="distractingApps">차단할 애플리케이션</Label>
               <Textarea
                 id="distractingApps"
                 name="distractingApps"
-                placeholder="e.g., Slack, Discord, Mail"
+                placeholder="예: Slack, Discord, Mail"
                 className="min-h-[100px]"
                 disabled={isPending}
               />
                <p className="text-sm text-muted-foreground">
-                Enter application names separated by commas.
+                애플리케이션 이름을 쉼표로 구분하여 입력하세요.
               </p>
             </div>
           </div>
@@ -92,7 +91,7 @@ export default function DistractionBlockerSheet({ isOpen, onClose, durationMinut
               ) : (
                 <ShieldCheck className="mr-2 h-4 w-4" />
               )}
-              {isPending ? 'Blocking...' : `Block for ${durationMinutes} min`}
+              {isPending ? '차단 중...' : `${durationMinutes}분 동안 차단`}
             </Button>
           </SheetFooter>
         </form>

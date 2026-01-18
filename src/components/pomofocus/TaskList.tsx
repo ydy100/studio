@@ -48,16 +48,16 @@ export default function TaskList({ tasks, setTasks, activeTaskId, setActiveTaskI
   return (
     <Card className="w-full shadow-md">
       <CardHeader>
-        <CardTitle className="font-headline">Tasks for Today</CardTitle>
+        <CardTitle className="font-headline">오늘의 할 일</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleAddTask} className="flex gap-2 mb-4">
           <Input
             value={newTaskText}
             onChange={(e) => setNewTaskText(e.target.value)}
-            placeholder="What do you want to work on?"
+            placeholder="무엇에 집중하시겠어요?"
           />
-          <Button type="submit" size="icon" aria-label="Add Task">
+          <Button type="submit" size="icon" aria-label="작업 추가">
             <Plus className="h-4 w-4" />
           </Button>
         </form>
@@ -102,14 +102,14 @@ export default function TaskList({ tasks, setTasks, activeTaskId, setActiveTaskI
                       e.stopPropagation();
                       handleDeleteTask(task.id);
                     }}
-                    aria-label={`Delete task ${task.text}`}
+                    aria-label={`작업 ${task.text} 삭제`}
                   >
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </li>
               ))
             ) : (
-              <p className="text-center text-muted-foreground py-4">No tasks yet. Add one to get started!</p>
+              <p className="text-center text-muted-foreground py-4">아직 작업이 없습니다. 시작하려면 하나 추가하세요!</p>
             )}
           </ul>
         </ScrollArea>

@@ -93,7 +93,7 @@ export default function Timer({ durationMinutes, onComplete, isActive, setIsActi
         variant={isActive ? 'secondary' : 'default'}
       >
         {isActive ? <Pause className="mr-2"/> : <Play className="mr-2"/>}
-        {isActive ? 'Pause' : 'Start'}
+        {isActive ? '일시정지' : '시작'}
       </Button>
     </div>
   );

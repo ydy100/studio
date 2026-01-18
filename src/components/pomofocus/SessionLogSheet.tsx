@@ -29,18 +29,18 @@ export default function SessionLogSheet({ isOpen, onClose, sessions }: SessionLo
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent className="sm:max-w-lg w-[90vw]">
         <SheetHeader>
-          <SheetTitle>Session Log</SheetTitle>
+          <SheetTitle>세션 기록</SheetTitle>
           <SheetDescription>
-            A history of your completed focus sessions.
+            완료된 집중 세션 기록입니다.
           </SheetDescription>
         </SheetHeader>
         <ScrollArea className="h-[calc(100vh-8rem)] mt-4">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Date</TableHead>
-              <TableHead>Task</TableHead>
-              <TableHead className="text-right">Duration</TableHead>
+              <TableHead>날짜</TableHead>
+              <TableHead>작업</TableHead>
+              <TableHead className="text-right">시간</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -51,13 +51,13 @@ export default function SessionLogSheet({ isOpen, onClose, sessions }: SessionLo
                     {session.date.toLocaleDateString()}
                   </TableCell>
                   <TableCell>{session.taskText}</TableCell>
-                  <TableCell className="text-right">{session.duration} min</TableCell>
+                  <TableCell className="text-right">{session.duration} 분</TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
                 <TableCell colSpan={3} className="text-center h-24">
-                  No completed sessions yet.
+                  아직 완료된 세션이 없습니다.
                 </TableCell>
               </TableRow>
             )}

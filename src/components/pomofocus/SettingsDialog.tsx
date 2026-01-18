@@ -42,15 +42,15 @@ export default function SettingsDialog({ isOpen, onClose, currentSettings, onSav
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Timer Settings</DialogTitle>
+          <DialogTitle>타이머 설정</DialogTitle>
           <DialogDescription>
-            Customize your Pomodoro timer intervals. All values are in minutes.
+            뽀모도로 타이머 간격을 사용자 정의하세요. 모든 값은 분 단위입니다.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="workMinutes" className="text-right">
-              Work
+              작업
             </Label>
             <Input
               id="workMinutes"
@@ -63,7 +63,7 @@ export default function SettingsDialog({ isOpen, onClose, currentSettings, onSav
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="shortBreakMinutes" className="text-right">
-              Short Break
+              짧은 휴식
             </Label>
             <Input
               id="shortBreakMinutes"
@@ -76,7 +76,7 @@ export default function SettingsDialog({ isOpen, onClose, currentSettings, onSav
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="longBreakMinutes" className="text-right">
-              Long Break
+              긴 휴식
             </Label>
             <Input
               id="longBreakMinutes"
@@ -89,7 +89,7 @@ export default function SettingsDialog({ isOpen, onClose, currentSettings, onSav
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="longBreakInterval" className="text-right">
-              Long Break Interval
+              긴 휴식 간격
             </Label>
             <Input
               id="longBreakInterval"
@@ -102,7 +102,7 @@ export default function SettingsDialog({ isOpen, onClose, currentSettings, onSav
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={handleSave}>Save Changes</Button>
+          <Button onClick={handleSave}>변경 내용 저장</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

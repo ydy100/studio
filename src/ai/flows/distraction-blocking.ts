@@ -1,11 +1,11 @@
 'use server';
 
 /**
- * @fileOverview A distraction blocking AI agent.
+ * @fileOverview 방해 요소 차단 AI 에이전트.
  *
- * - blockDistraction - A function that handles the distraction blocking process.
- * - BlockDistractionInput - The input type for the blockDistraction function.
- * - BlockDistractionOutput - The return type for the blockDistraction function.
+ * - blockDistraction - 방해 요소 차단 프로세스를 처리하는 함수.
+ * - BlockDistractionInput - blockDistraction 함수의 입력 유형.
+ * - BlockDistractionOutput - blockDistraction 함수의 반환 유형.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,19 +14,19 @@ import {z} from 'genkit';
 const BlockDistractionInputSchema = z.object({
   distractingApps: z
     .array(z.string())
-    .describe('A list of distracting applications to block.'),
+    .describe('차단할 방해되는 애플리케이션 목록입니다.'),
   distractingWebsites: z
     .array(z.string())
-    .describe('A list of distracting websites to block.'),
+    .describe('차단할 방해되는 웹사이트 목록입니다.'),
   durationMinutes: z
     .number()
-    .describe('The duration in minutes for which to block distractions.'),
+    .describe('방해 요소를 차단할 시간(분)입니다.'),
 });
 export type BlockDistractionInput = z.infer<typeof BlockDistractionInputSchema>;
 
 const BlockDistractionOutputSchema = z.object({
-  success: z.boolean().describe('Whether the distraction blocking was successful.'),
-  message: z.string().describe('A message indicating the status of the distraction blocking.'),
+  success: z.boolean().describe('방해 요소 차단 성공 여부입니다.'),
+  message: z.string().describe('방해 요소 차단 상태를 나타내는 메시지입니다.'),
 });
 export type BlockDistractionOutput = z.infer<typeof BlockDistractionOutputSchema>;
 
@@ -36,7 +36,7 @@ export async function blockDistraction(input: BlockDistractionInput): Promise<Bl
 
 const blockDistractionTool = ai.defineTool({
     name: 'blockDistractionTool',
-    description: 'Blocks distracting websites and applications for a specified duration.',
+    description: '지정된 시간 동안 방해되는 웹사이트와 애플리케이션을 차단합니다.',
     inputSchema: BlockDistractionInputSchema,
     outputSchema: BlockDistractionOutputSchema,
   },
@@ -44,14 +44,14 @@ const blockDistractionTool = ai.defineTool({
     // Placeholder implementation for blocking distractions.
     // In a real application, this would involve system-level calls to block applications and websites.
     // This implementation always returns success: true and a placeholder message.
-    console.log(`Blocking apps: ${input.distractingApps.join(', ')} and websites: ${input.distractingWebsites.join(', ')} for ${input.durationMinutes} minutes.`);
+    console.log(`앱 차단 중: ${input.distractingApps.join(', ')} 및 웹사이트 차단 중: ${input.distractingWebsites.join(', ')} (${input.durationMinutes}분 동안)`);
     
     // Simulate blocking by waiting for the specified duration
     await new Promise(resolve => setTimeout(resolve, input.durationMinutes * 60 * 1000));
 
     return {
       success: true,
-      message: `Successfully blocked distracting apps and websites for ${input.durationMinutes} minutes.`, // This needs real implementation
+      message: `${input.durationMinutes}분 동안 방해되는 앱과 웹사이트를 성공적으로 차단했습니다.`, // This needs real implementation
     };
   }
 );
@@ -61,14 +61,14 @@ const prompt = ai.definePrompt({
   tools: [blockDistractionTool],
   input: {schema: BlockDistractionInputSchema},
   output: {schema: BlockDistractionOutputSchema},
-  prompt: `You are a focus assistant. The user wants to block distracting websites and applications to improve their concentration during work intervals.
+  prompt: `당신은 집중력 조수입니다. 사용자는 작업 간격 동안 집중력을 높이기 위해 방해되는 웹사이트와 응용 프로그램을 차단하기를 원합니다.
 
-  The user provides a list of distracting apps and websites, along with a duration in minutes. Use the blockDistractionTool to block these distractions for the specified time.
-  Apps to Block: {{{distractingApps}}}
-  Websites to Block: {{{distractingWebsites}}}
-  Duration (minutes): {{{durationMinutes}}}
+  사용자는 방해되는 앱과 웹사이트 목록을 분 단위의 시간과 함께 제공합니다. blockDistractionTool을 사용하여 지정된 시간 동안 이러한 방해 요소를 차단하세요.
+  차단할 앱: {{{distractingApps}}}
+  차단할 웹사이트: {{{distractingWebsites}}}
+  시간(분): {{{durationMinutes}}}
   
-  Respond to the user with a confirmation message indicating whether the distraction blocking was successful and for how long.`, // Consider updating the prompt for better instructions to the LLM.
+  방해 요소 차단이 성공했는지 여부와 기간을 나타내는 확인 메시지로 사용자에게 응답하세요.`, // Consider updating the prompt for better instructions to the LLM.
 });
 
 const blockDistractionFlow = ai.defineFlow(
